@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pentru cea mai bună mamă ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e8,#ffe9d6,#fff7ef);
+}
+
+.card{
+width:90%;
+max-width:650px;
+padding:45px;
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(10px);
+border-radius:30px;
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+text-align:center;
+animation:appear 1.5s;
+position:relative;
+z-index:2;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(40px) scale(.9);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+h1{
+color:#d63384;
+font-size:40px;
+margin-bottom:25px;
+}
+
+#line{
+font-size:22px;
+color:#555;
+min-height:170px;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 35px;
+border:none;
+border-radius:40px;
+background:#ff4f81;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+}
+
+#final{
+display:none;
+margin-top:30px;
+font-size:28px;
+color:#d63384;
+animation:fade 1s;
+font-weight:bold;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.flower{
+position:absolute;
+font-size:28px;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-120px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌸 Pentru Mama 🌸</h1>
+
+<div id="line"></div>
+
+<button onclick="showLove()">
+Deschide ultimul mesaj ❤️
+</button>
+
+<div id="final">
+Îți mulțumesc pentru tot ce ai făcut și faci pentru mine.<br><br>
+
+Ești omul care mi-a oferit iubire fără să ceară nimic în schimb, care m-a ridicat de fiecare dată când am căzut și care m-a învățat să fiu un om mai bun.
+
+Oriunde mă va purta viața, vei rămâne mereu în inima mea.
+
+💖 Te iubesc enorm, mamă! 💖
+</div>
+
+</div>
+
+<script>
+
+const text=`Dragă mamă,
+
+Astăzi am vrut să-ți ofer ceva diferit.
+
+Nu un cadou scump, ci câteva cuvinte venite din suflet.
+
+Îți mulțumesc pentru toate nopțile în care ai avut grijă de mine, pentru răbdarea ta, pentru sfaturile tale și pentru iubirea pe care mi-ai oferit-o în fiecare zi.
+
+Tu ai fost și vei rămâne mereu eroul meu. ❤️`;
+
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("line").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+
+type();
+
+function showLove(){
+document.getElementById("final").style.display="block";
+}
+
+function flower(){
+
+const f=document.createElement("div");
+
+f.className="flower";
+
+const icons=["🌸","🌹","💮","🌺","❤️"];
+
+f.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+f.style.left=Math.random()*100+"vw";
+
+f.style.animationDuration=(6+Math.random()*5)+"s";
+
+f.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+f.remove();
+},12000);
+
+}
+
+setInterval(flower,350);
+
+</script>
+
+</body>
+</html>
