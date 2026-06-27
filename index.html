@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Pentru cea mai bună mamă ❤️</title>
+<title>Pentru Mami ❤️</title>
 
 <style>
 *{
@@ -25,65 +25,64 @@ background:linear-gradient(135deg,#ffd6e8,#ffe9d6,#fff7ef);
 
 .card{
 width:90%;
-max-width:650px;
-padding:45px;
+max-width:600px;
+padding:40px;
 background:rgba(255,255,255,.85);
 backdrop-filter:blur(10px);
 border-radius:30px;
 box-shadow:0 20px 50px rgba(0,0,0,.15);
 text-align:center;
-animation:appear 1.5s;
 position:relative;
 z-index:2;
+animation:appear 1.5s;
 }
 
 @keyframes appear{
 from{
 opacity:0;
-transform:translateY(40px) scale(.9);
+transform:translateY(40px);
 }
 to{
 opacity:1;
-transform:translateY(0) scale(1);
+transform:translateY(0);
 }
 }
 
 h1{
 color:#d63384;
-font-size:40px;
+font-size:38px;
 margin-bottom:25px;
 }
 
 #line{
-font-size:22px;
+font-size:20px;
 color:#555;
-min-height:170px;
 line-height:1.8;
-margin-bottom:35px;
+min-height:170px;
+margin-bottom:30px;
 }
 
 button{
-padding:16px 35px;
+padding:15px 35px;
 border:none;
 border-radius:40px;
 background:#ff4f81;
 color:white;
 font-size:18px;
 cursor:pointer;
-transition:.3s;
 }
 
 button:hover{
-transform:scale(1.07);
+transform:scale(1.05);
 }
 
 #final{
 display:none;
-margin-top:30px;
-font-size:28px;
+margin-top:25px;
+font-size:24px;
 color:#d63384;
+line-height:1.6;
 animation:fade 1s;
-font-weight:bold;
 }
 
 @keyframes fade{
@@ -93,41 +92,47 @@ to{opacity:1;}
 
 .flower{
 position:absolute;
-font-size:28px;
+top:-50px;
+font-size:25px;
 animation:fall linear infinite;
-opacity:.8;
 }
 
 @keyframes fall{
-0%{
-transform:translateY(-120px) rotate(0deg);
+from{
+transform:translateY(-100px) rotate(0deg);
 }
-100%{
+to{
 transform:translateY(110vh) rotate(360deg);
 }
 }
+
 </style>
 </head>
+
 
 <body>
 
 <div class="card">
 
-<h1>🌸 Pentru Mama 🌸</h1>
+<h1>🌸 Pentru Mami 🌸</h1>
 
 <div id="line"></div>
 
 <button onclick="showLove()">
-Deschide ultimul mesaj ❤️
+Deschide mesajul ❤️
 </button>
 
 <div id="final">
-❤️ Te iubesc, mama! ❤️<br><br>
+
+❤️ Te iubesc, mami! ❤️<br><br>
+
 Mulțumesc pentru tot ce ai făcut pentru mine.<br>
-Ești cea mai minunată mamă și voi fi mereu recunoscătoare că te am.
+Ești cea mai minunată mamă și sunt recunoscătoare că te am alături.
+
 </div>
 
 </div>
+
 
 <script>
 
@@ -137,23 +142,35 @@ Vreau doar să îți spun că te iubesc și că îți mulțumesc pentru tot ce f
 
 Îți mulțumesc pentru grijă, pentru răbdare și pentru toate momentele în care ai fost lângă mine.
 
-Ești cea mai importantă persoană din viața mea și mă bucur că te am.;
+Ești cea mai importantă persoană din viața mea și mă bucur că te am.
+
+Te iubesc, mama! ❤️`;
 
 let i=0;
 
 function type(){
+
 if(i<text.length){
-document.getElementById("line").innerHTML+=text.charAt(i);
+
+document.getElementById("line").innerHTML += text.charAt(i);
+
 i++;
+
 setTimeout(type,35);
+
 }
+
 }
 
 type();
 
+
 function showLove(){
+
 document.getElementById("final").style.display="block";
+
 }
+
 
 function flower(){
 
@@ -161,25 +178,28 @@ const f=document.createElement("div");
 
 f.className="flower";
 
-const icons=["🌸","🌹","💮","🌺","❤️"];
+const flowers=["🌸","🌹","💮","❤️"];
 
-f.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
 
 f.style.left=Math.random()*100+"vw";
 
 f.style.animationDuration=(6+Math.random()*5)+"s";
 
-f.style.fontSize=(20+Math.random()*25)+"px";
-
 document.body.appendChild(f);
 
+
 setTimeout(()=>{
+
 f.remove();
-},12000);
+
+},11000);
 
 }
 
-setInterval(flower,350);
+
+setInterval(flower,400);
+
 
 </script>
 
